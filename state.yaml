@@ -1,0 +1,124 @@
+# 开发框架状态文件
+# 用于架构师、研发、测试三个 agent 之间的信息流转和状态同步
+
+# ==================== 项目元信息 ====================
+project:
+  name: ""                    # 项目名称
+  description: ""             # 项目描述
+  created_at: ""              # 创建时间 ISO8601
+  updated_at: ""              # 最后更新时间
+  version: "0.1.0"            # 项目版本
+
+# ==================== 当前阶段 ====================
+# 阶段流转: requirements → architecture → development → testing → review → done
+current_phase: "requirements"
+
+# ==================== 需求池 ====================
+requirements:
+  - id: "REQ-001"
+    title: ""                 # 需求标题
+    description: ""           # 详细描述
+    priority: "high"          # high/medium/low
+    status: "pending"         # pending/approved/rejected
+    created_by: "architect"
+    reviewed_by: null
+    notes: []
+
+# ==================== 架构设计 ====================
+architecture:
+  status: "not_started"       # not_started/in_progress/reviewed/approved
+  documents: []               # 架构文档路径列表
+  decisions:                  # 架构决策记录
+    - id: "ADR-001"
+      title: ""
+      description: ""
+      status: "proposed"      # proposed/accepted/rejected
+      created_at: ""
+  tech_stack:
+    frontend: []
+    backend: []
+    database: []
+    infrastructure: []
+  modules:                    # 模块划分
+    - name: ""
+      description: ""
+      responsibilities: []
+      dependencies: []
+
+# ==================== 研发任务 ====================
+development:
+  status: "not_started"       # not_started/in_progress/completed
+  tasks:
+    - id: "DEV-001"
+      title: ""
+      module: ""              # 关联模块
+      requirement_id: ""      # 关联需求
+      status: "pending"       # pending/in_progress/completed/blocked
+      assignee: "developer"
+      started_at: null
+      completed_at: null
+      code_files: []          # 生成的代码文件路径
+      implementation_notes: ""
+
+# ==================== 测试任务 ====================
+testing:
+  status: "not_started"       # not_started/in_progress/completed
+  test_plans:
+    - id: "TEST-001"
+      title: ""
+      type: "unit"            # unit/integration/e2e
+      dev_task_id: ""         # 关联开发任务
+      status: "pending"       # pending/in_progress/passed/failed
+      test_cases:
+        - id: "TC-001"
+          description: ""
+          steps: []
+          expected: ""
+          actual: ""
+          result: null        # pass/fail/skipped
+      bugs:                   # 发现的 bug
+        - id: "BUG-001"
+          title: ""
+          severity: "major"   # critical/major/minor/trivial
+          status: "open"      # open/in_progress/resolved/closed
+          linked_test: ""
+          linked_dev_task: ""
+
+# ==================== 代码审查 ====================
+review:
+  status: "not_started"
+  items:
+    - id: "REV-001"
+      type: "code"            # code/architecture/test
+      dev_task_id: ""
+      reviewer: "architect"
+      status: "pending"       # pending/approved/changes_requested
+      comments: []
+      approved_at: null
+
+# ==================== 阻塞问题 ====================
+blockers:
+  - id: "BLK-001"
+    description: ""
+    phase: ""
+    created_at: ""
+    resolved_at: null
+    resolution: ""
+
+# ==================== 里程碑 ====================
+milestones:
+  - name: "需求确认"
+    phase: "requirements"
+    completed: false
+  - name: "架构评审通过"
+    phase: "architecture"
+    completed: false
+  - name: "开发完成"
+    phase: "development"
+    completed: false
+  - name: "测试通过"
+    phase: "testing"
+    completed: false
+  - name: "项目交付"
+    phase: "review"
+    completed: false

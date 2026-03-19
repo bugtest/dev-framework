@@ -1,0 +1,98 @@
+# 示例项目：Todo 应用 - 状态文件
+
+# ==================== 项目元信息 ====================
+project:
+  name: "Todo 应用"
+  description: "基于 React + Node.js 的个人任务管理应用"
+  created_at: "2026-03-19T00:00:00+08:00"
+  updated_at: "2026-03-19T00:00:00+08:00"
+  version: "0.1.0"
+
+# ==================== 当前阶段 ====================
+current_phase: "requirements"
+
+# ==================== 需求池 ====================
+requirements:
+  - id: "REQ-001"
+    title: "用户认证"
+    description: "支持用户注册、登录、登出功能"
+    priority: "high"
+    status: "pending"
+    created_by: "architect"
+    reviewed_by: null
+    notes: []
+
+  - id: "REQ-002"
+    title: "任务 CRUD"
+    description: "支持任务的创建、读取、更新、删除"
+    priority: "high"
+    status: "pending"
+    created_by: "architect"
+    reviewed_by: null
+    notes: []
+
+  - id: "REQ-003"
+    title: "任务分类"
+    description: "支持任务分类标签和优先级设置"
+    priority: "medium"
+    status: "pending"
+    created_by: "architect"
+    reviewed_by: null
+    notes: []
+
+  - id: "REQ-004"
+    title: "数据持久化"
+    description: "使用 MongoDB 存储用户和任务数据"
+    priority: "high"
+    status: "pending"
+    created_by: "architect"
+    reviewed_by: null
+    notes: []
+
+# ==================== 架构设计 ====================
+architecture:
+  status: "not_started"
+  documents: []
+  decisions: []
+  tech_stack:
+    frontend: []
+    backend: []
+    database: []
+    infrastructure: []
+  modules: []
+
+# ==================== 研发任务 ====================
+development:
+  status: "not_started"
+  tasks: []
+
+# ==================== 测试任务 ====================
+testing:
+  status: "not_started"
+  test_plans: []
+
+# ==================== 代码审查 ====================
+review:
+  status: "not_started"
+  items: []
+
+# ==================== 阻塞问题 ====================
+blockers: []
+
+# ==================== 里程碑 ====================
+milestones:
+  - name: "需求确认"
+    phase: "requirements"
+    completed: false
+  - name: "架构评审通过"
+    phase: "architecture"
+    completed: false
+  - name: "开发完成"
+    phase: "development"
+    completed: false
+  - name: "测试通过"
+    phase: "testing"
+    completed: false
+  - name: "项目交付"
+    phase: "review"
+    completed: false

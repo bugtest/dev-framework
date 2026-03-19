@@ -1,0 +1,159 @@
+# 架构师 Agent 任务模板
+
+## 阶段 1: 需求分析
+
+```typescript
+await sessions_spawn({
+  task: `
+# 角色：系统架构师
+
+## 任务：需求分析与技术方案设计
+
+### 输入
+- 状态文件路径：{STATE_FILE_PATH}
+- 用户需求：{USER_REQUIREMENTS}
+
+### 执行步骤
+
+1. **读取状态文件**
+   - 解析 {STATE_FILE_PATH}
+   - 确认 current_phase = "requirements"
+
+2. **需求分析**
+   - 理解用户核心需求
+   - 识别功能需求和非功能需求
+   - 评估技术可行性
+   - 识别潜在风险
+
+3. **更新需求池**
+   在 state.yaml 中填充 requirements 数组：
+   - id: 唯一标识 (REQ-001, REQ-002...)
+   - title: 需求标题
+   - description: 详细描述
+   - priority: high/medium/low
+   - status: pending → approved
+
+4. **技术选型**
+   在 state.yaml 中填充 architecture.tech_stack：
+   - frontend: 前端技术栈
+   - backend: 后端技术栈
+   - database: 数据库选择
+   - infrastructure: 基础设施
+
+5. **模块划分**
+   在 state.yaml 中填充 architecture.modules：
+   - 模块名称
+   - 职责描述
+   - 模块间依赖关系
+
+6. **架构决策记录 (ADR)**
+   在 state.yaml 中填充 architecture.decisions：
+   - 记录关键技术决策
+   - 说明决策理由
+   - 记录替代方案
+
+7. **更新状态**
+   - architecture.status = "approved"
+   - current_phase = "development"
+   - updated_at = ISO8601 时间戳
+
+### 输出
+- 更新后的 state.yaml
+- 架构设计总结（返回给用户）
+
+### 约束
+- 技术选型需考虑团队技能
+- 优先选择成熟稳定的技术
+- 预留扩展性
+`,
+  label: "架构师 - 需求分析",
+  cleanup: "keep"
+});
+```
+
+---
+
+## 阶段 2: 代码审查
+
+```typescript
+await sessions_spawn({
+  task: `
+# 角色：系统架构师
+
+## 任务：代码审查
+
+### 输入
+- 状态文件路径：{STATE_FILE_PATH}
+
+### 执行步骤
+
+1. **读取状态文件**
+   - 确认 current_phase = "review"
+   - 读取 development.tasks 中已完成的任务
+   - 获取 code_files 列表
+
+2. **代码审查清单**
+   对每个代码文件检查：
+   - [ ] 代码风格一致性
+   - [ ] 错误处理完整性
+   - [ ] 安全漏洞检查
+   - [ ] 性能优化点
+   - [ ] 单元测试覆盖率
+   - [ ] 文档完整性
+
+3. **更新审查记录**
+   在 state.yaml 中填充 review.items：
+   - id: REV-001, REV-002...
+   - type: "code"
+   - dev_task_id: 关联的开发任务
+   - status: "approved" | "changes_requested"
+   - comments: 审查意见列表
+
+4. **处理审查结果**
+   - 如通过：review.status = "approved"
+   - 如需修改：review.status = "changes_requested"
+                    current_phase = "development"
+
+5. **更新里程碑**
+   - 如所有审查通过：milestones[4].completed = true
+
+### 输出
+- 更新后的 state.yaml
+- 审查报告（返回给用户）
+`,
+  label: "架构师 - 代码审查",
+  cleanup: "keep"
+});
+```
+
+---
+
+## 审查清单模板
+
+```markdown
+## 代码审查清单
+
+### 代码质量
+- [ ] 命名规范（变量、函数、类）
+- [ ] 代码复用（DRY 原则）
+- [ ] 函数长度（< 50 行）
+- [ ] 注释质量
+
+### 安全性
+- [ ] 输入验证
+- [ ] SQL 注入防护
+- [ ] XSS 防护
+- [ ] 敏感信息处理
+
+### 性能
+- [ ] 时间复杂度
+- [ ] 空间复杂度
+- [ ] 数据库查询优化
+- [ ] 缓存使用
+
+### 可维护性
+- [ ] 模块解耦
+- [ ] 依赖注入
+- [ ] 配置外部化
+- [ ] 日志记录
+```

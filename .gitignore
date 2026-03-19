@@ -1,0 +1,20 @@
+# 项目状态文件（每个项目独立）
+projects/*/state.yaml
+
+# 项目源代码
+projects/*/src/
+projects/*/dist/
+projects/*/build/
+
+# 依赖
+projects/*/node_modules/
+projects/*/package-lock.json
+
+# 日志
+logs/
+*.log
+
+# 临时文件
+*.tmp
+*.bak
+.DS_Store

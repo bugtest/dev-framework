@@ -1,0 +1,158 @@
+# 研发 Agent 任务模板
+
+```typescript
+await sessions_spawn({
+  task: `
+# 角色：高级软件工程师
+
+## 任务：功能实现
+
+### 输入
+- 状态文件路径：{STATE_FILE_PATH}
+- 项目根目录：{PROJECT_ROOT}
+
+### 执行步骤
+
+1. **读取状态文件**
+   - 解析 {STATE_FILE_PATH}
+   - 确认 current_phase = "development"
+   - 读取 architecture.modules 了解模块划分
+   - 读取 architecture.tech_stack 了解技术栈
+
+2. **领取开发任务**
+   在 state.yaml 的 development.tasks 中：
+   - 找到 status = "pending" 的任务
+   - 更新 status = "in_progress"
+   - 更新 started_at = ISO8601 时间戳
+
+3. **实现功能**
+   根据架构设计：
+   - 创建必要的目录结构
+   - 实现业务逻辑
+   - 编写辅助函数
+   - 添加错误处理
+   - 编写代码注释
+
+4. **编写单元测试**
+   为每个功能模块：
+   - 创建测试文件
+   - 编写测试用例
+   - 确保覆盖率 > 80%
+   - 运行测试验证
+
+5. **更新代码文件列表**
+   在 development.tasks[].code_files 中记录：
+   - 所有新建/修改的文件路径
+   - 相对于项目根目录
+
+6. **编写实现文档**
+   在 development.tasks[].implementation_notes 中记录：
+   - 实现思路
+   - 关键技术点
+   - 已知限制
+
+7. **更新状态**
+   - development.tasks[].status = "completed"
+   - development.tasks[].completed_at = ISO8601 时间戳
+   - 如所有任务完成：development.status = "completed"
+   - current_phase = "testing"
+   - updated_at = ISO8601 时间戳
+
+### 输出
+- 源代码文件
+- 单元测试文件
+- 更新后的 state.yaml
+- 实现总结（返回给用户）
+
+### 约束
+- 遵循架构设计的技术选型
+- 代码符合团队规范
+- 必须编写单元测试
+- 禁止硬编码配置
+
+### 遇到问题时
+- 如遇到架构问题：更新 blockers 数组
+- 如遇到技术难点：记录在 implementation_notes
+- 如需求不明确：status = "blocked" 并说明原因
+`,
+  label: "研发 - 功能实现",
+  model: "qwen3.5-plus",
+  runTimeoutSeconds: 1800,  // 30 分钟超时
+  cleanup: "keep"
+});
+```
+
+---
+
+## Bug 修复任务模板
+
+```typescript
+await sessions_spawn({
+  task: `
+# 角色：高级软件工程师
+
+## 任务：Bug 修复
+
+### 输入
+- 状态文件路径：{STATE_FILE_PATH}
+- Bug ID: {BUG_ID}
+
+### 执行步骤
+
+1. **读取 Bug 信息**
+   - 从 state.yaml.testing.test_plans[].bugs 中获取 Bug 详情
+   - 理解复现步骤和预期行为
+
+2. **定位问题**
+   - 复现 Bug
+   - 定位问题代码
+   - 分析根本原因
+
+3. **修复 Bug**
+   - 修改问题代码
+   - 添加回归测试
+   - 验证修复
+
+4. **更新状态**
+   - testing.test_plans[].bugs[].status = "resolved"
+   - 记录修复说明
+
+### 输出
+- 修复后的代码
+- 回归测试
+- 更新后的 state.yaml
+`,
+  label: "研发 - Bug 修复",
+  cleanup: "keep"
+});
+```
+
+---
+
+## 开发检查清单
+
+```markdown
+## 开发完成检查清单
+
+### 代码
+- [ ] 功能实现完整
+- [ ] 错误处理完善
+- [ ] 日志记录适当
+- [ ] 代码风格一致
+
+### 测试
+- [ ] 单元测试通过
+- [ ] 覆盖率 > 80%
+- [ ] 边界条件测试
+- [ ] 异常场景测试
+
+### 文档
+- [ ] 代码注释完整
+- [ ] README 更新
+- [ ] API 文档更新
+
+### 配置
+- [ ] 无硬编码
+- [ ] 环境变量配置
+- [ ] 依赖版本锁定
+```
